@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap");
+
+@import "tailwindcss";
+
+/* ── CSS Custom Properties ── */
+:root {
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+  --font-body: "Inter", sans-serif;
+  --font-display: "Instrument Serif", serif;
+}
+
+/* ── Tailwind v4 Theme ── */
+@theme inline {
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+  --font-body: "Inter", sans-serif;
+  --font-display: "Instrument Serif", serif;
+}
+
+/* ── Global Reset ── */
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  min-height: 100%;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -15vh -10vw;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::before {
+  background:
+    radial-gradient(
+      900px 600px at 12% 10%,
+      rgba(255, 199, 0, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 520px at 88% 8%,
+      rgba(255, 60, 72, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      700px 500px at 50% 85%,
+      rgba(16, 185, 129, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 540px at 72% 65%,
+      rgba(56, 189, 248, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #07070a 0%, #050506 40%, #08080b 70%, #050506 100%);
+  filter: saturate(1.1);
+}
+
+body::after {
+  z-index: -1;
+  background-image:
+    radial-gradient(
+      circle at 2px 2px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+  background-size:
+    6px 6px,
+    100% 100%;
+  opacity: 0.45;
+  mix-blend-mode: soft-light;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.vietnam-hero-glow {
+  background:
+    radial-gradient(
+      520px 520px at 20% 18%,
+      rgba(255, 206, 86, 0.22),
+      transparent 62%
+    ),
+    radial-gradient(
+      740px 420px at 82% 10%,
+      rgba(255, 99, 132, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 520px at 50% 88%,
+      rgba(34, 197, 94, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 7, 10, 0.45) 0%,
+      rgba(6, 7, 10, 0.85) 65%,
+      rgba(6, 7, 10, 0.98) 100%
+    );
+}
+
+/* ── Accent Gradient Utility ── */
+.accent-gradient {
+  background: linear-gradient(90deg, #89aacc 0%, #4e85bf 100%);
+}
+
+.accent-gradient-reverse {
+  background: linear-gradient(270deg, #89aacc 0%, #4e85bf 100%);
+}
+
+/* ── Custom Animations ── */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes role-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+
+.animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--stroke));
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted));
+}
