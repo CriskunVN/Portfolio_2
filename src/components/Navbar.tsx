@@ -5,7 +5,6 @@ const navLinks = ["Home", "Projects", "Contact"];
 export default function Navbar() {
   const [activeLink, setActiveLink] = useState("Home");
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredSayHi, setHoveredSayHi] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
